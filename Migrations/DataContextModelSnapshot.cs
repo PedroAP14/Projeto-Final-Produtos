@@ -34,12 +34,10 @@ namespace ProjetoFinal.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Descricao")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("varchar");
 
                     b.Property<string>("Nome")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("varchar");
 
@@ -67,8 +65,63 @@ namespace ProjetoFinal.Migrations
                             Descricao = "Banana-prata fresca in natura, polpa firme e sabor suave. Vendida por quilo",
                             Nome = "Banana-Prata (Kg)",
                             Preco = 9.8699999999999992,
-                            Quantidade = 0,
+                            Quantidade = 10,
                             TipoCategoria = 1,
+                            Ultima_Atualizacao = new DateTime(2026, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DataHora_Criacao = new DateTime(2026, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Descricao = "Suco 100% natural de laranja, sem adição de açúcares ou conservantes",
+                            Nome = "Suco de Laranja Integral 1L",
+                            Preco = 12.5,
+                            Quantidade = 35,
+                            TipoCategoria = 2,
+                            Ultima_Atualizacao = new DateTime(2026, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DataHora_Criacao = new DateTime(2026, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Descricao = "Fone sem fio intra-auricular com cancelamento de ruído e estojo carregador",
+                            Nome = "Fone de Ouvido Bluetooth",
+                            Preco = 149.90000000000001,
+                            Quantidade = 15,
+                            TipoCategoria = 3,
+                            Ultima_Atualizacao = new DateTime(2026, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            DataHora_Criacao = new DateTime(2026, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Descricao = "Camiseta unissex 100% algodão, gola careca e corte tradicional",
+                            Nome = "Camiseta Básica Algodão",
+                            Preco = 49.899999999999999,
+                            Quantidade = 50,
+                            TipoCategoria = 4,
+                            Ultima_Atualizacao = new DateTime(2026, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            DataHora_Criacao = new DateTime(2026, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Descricao = "Sabonete líquido hidratante com pH balanceado para limpeza diária",
+                            Nome = "Sabonete Líquido Neutro 250ml",
+                            Preco = 14.199999999999999,
+                            Quantidade = 40,
+                            TipoCategoria = 5,
+                            Ultima_Atualizacao = new DateTime(2026, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            DataHora_Criacao = new DateTime(2026, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Descricao = "Protetor solar toque seco com proteção UVA/UVB para todos os tipos de pele",
+                            Nome = "Protetor Solar Facial FPS 50",
+                            Preco = 64.900000000000006,
+                            Quantidade = 20,
+                            TipoCategoria = 6,
                             Ultima_Atualizacao = new DateTime(2026, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });

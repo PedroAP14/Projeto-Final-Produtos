@@ -11,10 +11,10 @@ namespace ProjetoFinal.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class ProdutosController : ControllerBase 
+    public class ProdutosController : ControllerBase
     {
-        private readonly DataContext _context; 
-        
+        private readonly DataContext _context;
+
         public ProdutosController(DataContext context)
         {
             _context = context;
@@ -25,30 +25,60 @@ namespace ProjetoFinal.Controllers
         {
             try
             {
-              List<Produto> produtos = await _context.TB_PRODUTOS.ToListAsync();
-              return Ok(produtos);
+                List<Produto> produtos = await _context.TB_PRODUTOS.ToListAsync();
+                return Ok(produtos);
             }
             catch (System.Exception ex)
             {
                 return BadRequest(ex.Message);
             }
-            
+
         }
 
         [HttpGet("Get/{id}")]
-        public async Task<IActionResult> Get()
+        public async Task<IActionResult> Get(int id)
         {
             try
             {
-                return Ok();
+                Produto p = await _context.TB_PRODUTOS.FirstOrDefaultAsync(pBusca => pBusca.Id == id);
+                if (p == null)
+                {
+                    return NotFound("Produto não encontrado");
+                }
+                return Ok(p);
             }
             catch (System.Exception ex)
             {
-                
                 return BadRequest(ex.Message);
             }
         }
+
+        [HttpGet("GetNome/{nome}")]
+        public async Task<IActionResult> GetNome(string nome)
+        {
+            try
+            {
+                List<Produto> lista = await _context.TB_PRODUTOS
+                    .Where(p => p.Nome.ToLower().Contains(nome.ToLower()))
+                    .ToListAsync();
+
+                if (lista.Count == 0)
+                {
+                    return NotFound("Nenhum produto encontrado com esse nome.");
+                }
+
+                return Ok(lista);
+            }
+            catch (System.Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+
         
-        
+
+
+
     }
 }
