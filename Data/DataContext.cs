@@ -19,6 +19,8 @@ namespace ProjetoFinal.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Produto>().ToTable("TB_PRODUTOS");
+
             modelBuilder.Entity<Produto>().HasData
             (
                 new Produto() {Id = 1, Nome = "Banana-Prata (Kg)", Descricao = "Banana-prata fresca in natura, polpa firme e sabor suave. Vendida por quilo", Preco = 9.87, Quantidade = 10, DataHora_Criacao = new DateTime(2026, 11, 25, 0, 0, 0), Ultima_Atualizacao = new DateTime(2026, 11, 25, 0, 0, 0), TipoCategoria = TipoCategoriaEnum.Alimento},
